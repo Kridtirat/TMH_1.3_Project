@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Server Client</title>
+    <!-- Use Tailwind CSS for easy styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md text-center">
+        <h1 class="text-3xl font-bold mb-4 text-gray-800">Server-Client App</h1>
+        <p class="text-gray-600 mb-6">
+            Click the button to fetch data from the Python server.
+        </p>
+
+        <button id="fetchButton" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded-xl transition-colors duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50">
+            Fetch Data
+        </button>
+
+        <div id="resultContainer" class="mt-8 p-4 bg-gray-50 border border-gray-200 rounded-xl hidden text-left">
+            <h2 class="font-semibold text-lg mb-2 text-gray-700">Server Response:</h2>
+            <pre id="dataDisplay" class="text-gray-900 whitespace-pre-wrap break-words"></pre>
+        </div>
+
+        <div id="errorContainer" class="mt-8 p-4 bg-red-50 border border-red-200 rounded-xl hidden text-left">
+            <h2 class="font-semibold text-lg mb-2 text-red-700">Error:</h2>
+            <p id="errorDisplay" class="text-red-900"></p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const fetchButton = document.getElementById('fetchButton');
+            const resultContainer = document.getElementById('resultContainer');
+            const dataDisplay = document.getElementById('dataDisplay');
+            const errorContainer = document.getElementById('errorContainer');
+            const errorDisplay = document.getElementById('errorDisplay');
+
+            // Listen for a click on the button
+            fetchButton.addEventListener('click', async () => {
+                // Clear previous results
+                resultContainer.classList.add('hidden');
+                errorContainer.classList.add('hidden');
+
+                // Use the browser's built-in Fetch API to make a request to the server
+                try {
+                    // Make a GET request to the '/data' endpoint on the same server
+                    const response = await fetch('/data');
+
+                    // Check if the response was successful (status code 200-299)
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    // Parse the JSON response
+                    const data = await response.json();
+
+                    // Display the formatted JSON data
+                    dataDisplay.textContent = JSON.stringify(data, null, 2);
+                    resultContainer.classList.remove('hidden');
+
+                } catch (error) {
+                    // Catch any errors that occur during the fetch process
+                    errorDisplay.textContent = `Could not fetch data. Make sure the Flask server is running. Error: ${error.message}`;
+                    errorContainer.classList.remove('hidden');
+                    console.error('Fetch error:', error);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

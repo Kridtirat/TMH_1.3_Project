@@ -1,0 +1,641 @@
+import requests
+import json
+import time
+import datetime
+import sys
+
+from CITL_LinuxPy import *
+
+
+
+######PLC START OPERATION SECTION#######
+def run_plc():
+
+    
+    lPath = []
+    # Init MDR Function
+    mdrAppInit()
+    # Communication Channel Open
+    sCommCh = 12
+    lCommTimeout = 50
+    sRet = mdrOpen(sCommCh, -1, lPath, lCommTimeout)
+    #print("Path:",lPath[0]) # show 12
+    
+    if sRet != 0:
+        print("mdrOpen MainRunPLC Failed {}\n".format(sRet))
+        return -1
+    
+
+    while True :
+        try:
+            
+            PLC_Read_data1(sRet,lPath)
+            time.sleep(1)
+
+        except IndexError:
+            print("Index Error ")
+            
+
+        except KeyboardInterrupt:
+            # Close Channel
+            sRet = mdrClose(lPath[0])
+            if sRet != 0:
+                print("mdrClose Failed {}\n".format(sRet))
+                return -1
+            return 0
+
+      
+
+def PLC_Write_M8005(sRet,lPath):
+    plDev = [1,4,8005,1]
+    psBuf = [1] # Send M 16bit in decimal data
+    lBufSize = 2 # (2block x 2)
+    sRet = mdrRandW(lPath[0], 4, 0, 0, 0, 0, plDev, psBuf, lBufSize) #Command Send data from PLC
+    if sRet != 0: #Check when error send error code
+        print("Send Failed {}\n".format(sRet))
+        return -1
+        
+def PLC_Write_M8006(sRet,lPath):
+    plDev = [1,4,8006,1]
+    psBuf = [1] # Send M 16bit in decimal data
+    lBufSize = 2 # (2block x 2)
+    sRet = mdrRandW(lPath[0], 4, 0, 0, 0, 0, plDev, psBuf, lBufSize) #Command Send data from PLC
+    if sRet != 0: #Check when error send error code
+        print("Send Failed {}\n".format(sRet))
+        return -1
+        
+def PLC_Write_M8009(sRet,lPath):
+    plDev = [1,4,8009,1]
+    psBuf = [1] # Send M 16bit in decimal data
+    lBufSize = 2 # (2block x 2)
+    sRet = mdrRandW(lPath[0], 4, 0, 0, 0, 0, plDev, psBuf, lBufSize) #Command Send data from PLC
+    if sRet != 0: #Check when error send error code
+        print("Send Failed {}\n".format(sRet))
+        return -1
+        
+def PLC_Write_M8015(sRet,lPath):
+    plDev = [1,4,8015,1]
+    psBuf = [1] # Send M 16bit in decimal data
+    lBufSize = 2 # (2block x 2)
+    sRet = mdrRandW(lPath[0], 4, 0, 0, 0, 0, plDev, psBuf, lBufSize) #Command Send data from PLC
+    if sRet != 0: #Check when error send error code
+        print("Send Failed {}\n".format(sRet))
+        return -1
+        
+def PLC_Write_M8016(sRet,lPath):
+    plDev = [1,4,8016,1]
+    psBuf = [1] # Send M 16bit in decimal data
+    lBufSize = 2 # (2block x 2)
+    sRet = mdrRandW(lPath[0], 4, 0, 0, 0, 0, plDev, psBuf, lBufSize) #Command Send data from PLC
+    if sRet != 0: #Check when error send error code
+        print("Send Failed {}\n".format(sRet))
+        return -1
+        
+def PLC_Write_M8019(sRet,lPath):
+    plDev = [1,4,8019,1]
+    psBuf = [1] # Send M 16bit in decimal data
+    lBufSize = 2 # (2block x 2)
+    sRet = mdrRandW(lPath[0], 4, 0, 0, 0, 0, plDev, psBuf, lBufSize) #Command Send data from PLC
+    if sRet != 0: #Check when error send error code
+        print("Send Failed {}\n".format(sRet))
+        return -1 
+        
+def PLC_Write_M8020(sRet,lPath):
+    plDev = [1,4,8020,1]
+    psBuf = [1] # Send M 16bit in decimal data
+    lBufSize = 2 # (2block x 2)
+    sRet = mdrRandW(lPath[0], 4, 0, 0, 0, 0, plDev, psBuf, lBufSize) #Command Send data from PLC
+    if sRet != 0: #Check when error send error code
+        print("Send Failed {}\n".format(sRet))
+        return -1
+  
+def PLC_Write_M8206(sRet,lPath):
+    plDev = [1,4,8206,1]
+    psBuf = [1] # Send M 16bit in decimal data
+    lBufSize = 2 # (2block x 2)
+    sRet = mdrRandW(lPath[0], 4, 0, 0, 0, 0, plDev, psBuf, lBufSize) #Command Send data from PLC
+    if sRet != 0: #Check when error send error code
+        print("Send Failed {}\n".format(sRet))
+        return -1
+        
+def PLC_Write_M8207(sRet,lPath):
+    plDev = [1,4,8207,1]
+    psBuf = [1] # Send M 16bit in decimal data
+    lBufSize = 2 # (2block x 2)
+    sRet = mdrRandW(lPath[0], 4, 0, 0, 0, 0, plDev, psBuf, lBufSize) #Command Send data from PLC
+    if sRet != 0: #Check when error send error code
+        print("Send Failed {}\n".format(sRet))
+        return -1
+        
+def PLC_Write_M8208(sRet,lPath):
+    plDev = [1,4,8208,1]
+    psBuf = [1] # Send M 16bit in decimal data
+    lBufSize = 2 # (2block x 2)
+    sRet = mdrRandW(lPath[0], 4, 0, 0, 0, 0, plDev, psBuf, lBufSize) #Command Send data from PLC
+    if sRet != 0: #Check when error send error code
+        print("Send Failed {}\n".format(sRet))
+        return -1 
+        
+def PLC_Write_M8209(sRet,lPath):
+    plDev = [1,4,8209,1]
+    psBuf = [1] # Send M 16bit in decimal data
+    lBufSize = 2 # (2block x 2)
+    sRet = mdrRandW(lPath[0], 4, 0, 0, 0, 0, plDev, psBuf, lBufSize) #Command Send data from PLC
+    if sRet != 0: #Check when error send error code
+        print("Send Failed {}\n".format(sRet))
+        return -1
+        
+ 
+def PLC_Read_data1(sRet,lPath):
+
+   ###########################################
+    ####Read Bit :  M8000,M8014 2 block ####
+    ###########################################
+    Read_MDev = [3,4,8004,1,4,8014,1,4,8200,1]
+    Read_bitM = [] # Receive M 16bit in decimal data
+    MBufSize = 6 # (2block x 2)
+    sRet = mdrRandR(lPath[0], 4, 0, 0, 0, 0, Read_MDev, Read_bitM, MBufSize) #Command receive data from PLC
+    print("Data Recieve M: = {}\n".format(Read_bitM))
+
+
+    lSize_D8000 = [20] # lSize = totaldata x 2
+    Read_D8000 = []
+    sRet = mdrReceive(lPath[0], 4, 0, 0, 0, 0, 13, 8000, lSize_D8000, Read_D8000) #Command receive data from PLC
+    #print("Recieve D8000: = {}\n".format(Read_D8000))
+    
+    lSize_D8010 = [28] # lSize = totaldata x 2
+    Read_D8010 = []
+    sRet = mdrReceive(lPath[0], 4, 0, 0, 0, 0, 13, 8010, lSize_D8010, Read_D8010) #Command receive data from PLC
+    #print("Recieve D8010: = {}\n".format(Read_D8010))
+    
+    lSize_D8060 = [20] # lSize = totaldata x 2
+    Read_D8060 = []
+    sRet = mdrReceive(lPath[0], 4, 0, 0, 0, 0, 13, 8060, lSize_D8060, Read_D8060) #Command receive data from PLC
+    #print("Recieve D8060: = {}\n".format(Read_D8060))
+    
+    lSize_D8070 = [20] # lSize = totaldata x 2
+    Read_D8070 = []
+    sRet = mdrReceive(lPath[0], 4, 0, 0, 0, 0, 13, 8070, lSize_D8070, Read_D8070) #Command receive data from PLC
+    #print("Recieve D8070: = {}\n".format(Read_D8070))
+    
+    lSize_D8080 = [50] # lSize = totaldata x 2
+    Read_D8080 = []
+    sRet = mdrReceive(lPath[0], 4, 0, 0, 0, 0, 13, 8080, lSize_D8080, Read_D8080) #Command receive data from PLC
+    #print("Recieve D8080: = {}\n".format(Read_D8080))
+    
+    lSize_D8105 = [28] # lSize = totaldata x 2
+    Read_D8105 = []
+    sRet = mdrReceive(lPath[0], 4, 0, 0, 0, 0, 13, 8105, lSize_D8105, Read_D8105) #Command receive data from PLC
+    #print("Recieve D8105: = {}\n".format(Read_D8105))
+    
+    #M8004 Condition
+    if Read_bitM[0] == 1 :
+        print("*****M8004 On Read Storage Plan data *****")
+        # Request empty Basket data
+        print("D8000 : ",Read_D8000)
+        storage_item_code = Read_D8000
+        #print(storage_item_code)
+   
+        item_result=[]
+        for num in storage_item_code:
+            data = int(num)
+            w1 = data & 0x00ff
+            w2 = data & 0xff00
+            _w2 = w2>>8
+            #print("W1 :",w1)
+            #print("W2 :",_w2)
+            a_data = (chr(w1))+(chr(_w2))
+            #print("2 Char : ",a_data)
+            item_result += a_data
+            #print(item_result)
+        str_item = ''.join(item_result)
+        #print("Join Item code : ",str_item)
+        _str_item = str_item.replace("\x00","",-1)
+        #print("Old Item",_str_item) #Old Item 2110140003123100
+        sprit_str_item = _str_item[:10]+','+_str_item[10:11]+','+_str_item[11:] #2110150001,2,7
+        ####Sprit Item code data#####
+        #print("Storage ItemCode:",_str_item)  #Storage ItemCode: 2110140003123100
+        #sprit_str_item = _str_item[:10]+','+_str_item[10:13]+','+_str_item[13:] #2110140003,123,100
+        #sprit_str_item = _str_item[:10]+','+_str_item[10:] #2110150001,27
+        #print(sprit_str_item) #2110150001,27
+        #_sprit_str_item = _str_item[10:]
+        pen_item = _str_item[10:11]
+        mouse_item = _str_item[11:]
+        print("BASKET Pen:",pen_item, "and Mouse :",mouse_item) # 2,7
+        #print("Sprit Item : ",_sprit_str_item) #Sprit Item :  27
+        
+        #Request Date Time data
+        print("D8010 : ",Read_D8010)
+        storage_datetime = Read_D8010
+        result=[]
+        for num in storage_datetime:
+            data = int(num)
+            w1 = data & 0x00ff
+            w2 = data & 0xff00
+            _w2 = w2>>8
+            #print(w1)
+            #print(_w2)
+            a_data = (chr(w1))+(chr(_w2))
+            #print(a_data)
+            result += a_data
+            #print(result)
+        str_date = ''.join(result)
+        #print(str_date)
+        _str_date = str_date.replace("\x00","",-1)
+        #print(_str_date)
+        
+        _sprit_str_item = sprit_itemcode(int(pen_item),int(mouse_item))
+        #print(_sprit_str_item)
+        print("Request Basket to WN")
+        send_storage(_sprit_str_item,_str_date,sRet,lPath)
+        
+
+
+    if Read_bitM[1] == 1 : #M8014
+        print("*****M8014 On Picking Plan data *****")
+        #Request Order No'''
+        print("D8060 : ",Read_D8060)
+        picking_order_no = Read_D8060
+        result=[]
+        for num in picking_order_no:
+            data = int(num)
+            w1 = data & 0x00ff
+            w2 = data & 0xff00
+            _w2 = w2>>8
+            #print(w1)
+            #print(_w2)c
+            a_data = (chr(w1))+(chr(_w2))
+            #print(a_data)
+            result += a_data
+            #print(result)
+        pk_order = ''.join(result)
+        #print(pk_order)
+        
+        _pk_order = pk_order.replace("\x00","",-1)
+
+        #Request Item Code'''
+        print("D8070 : ",Read_D8070)
+        picking_item_code = Read_D8070
+        result=[]
+        for num in picking_item_code:
+            data = int(num)
+            w1 = data & 0x00ff
+            w2 = data & 0xff00
+            _w2 = w2>>8
+            #print(w1)
+            #print(_w2)
+            a_data = (chr(w1))+(chr(_w2))
+            #print(a_data)
+            result += a_data
+            #print(result)
+        pk_item = ''.join(result)
+        #print(pk_item)
+        _pk_item = pk_item.replace("\x00","",-1)
+
+        ####Sprit Item code data#####
+        #sprit_str_item = _pk_item[:10]+','+_pk_item[10:13]+','+_pk_item[13:]
+        #_sprit_pk_item = _pk_item[10:13]
+        
+        sprit_str_item = _pk_item[:10]+','+_pk_item[10:11]+','+_pk_item[11:] #2110150001,2,7
+        ####Sprit Item code data#####
+        pen_item = _pk_item[10:11]
+        mouse_item = _pk_item[11:]
+        print("PICKING Pen:",pen_item, "and Mouse :",mouse_item) # 2,7
+        _sprit_pk_item = sprit_itemcode(int(pen_item),int(mouse_item))
+   
+
+        #Request CustomerName'''
+        print("D8080 : ",Read_D8080)
+        picking_Customer_name = Read_D8080
+        result=[]
+        for num in picking_Customer_name:
+            data = int(num)
+            w1 = data & 0x00ff
+            w2 = data & 0xff00
+            _w2 = w2>>8
+            #print(w1)
+            #print(_w2)
+            a_data = (chr(w1))+(chr(_w2))
+            #print(a_data)
+            result += a_data
+            #print(result)
+        pk_cus_name = ''.join(result)
+        #print(pk_cus_name)
+        _pk_cus_name = pk_cus_name.replace("\x00","",-1)
+        #print(_pk_cus_name)
+        #last_len = len(_pk_cus_name)
+        #print(last_len)
+        # if last_len > XX:
+        #     print("Last len over")
+        # else:
+        #     print("Lower")
+        
+
+        #Request Data Time data'''
+        print("D8105 : ",Read_D8105)
+        picking_datetime = Read_D8105
+        result=[]
+        for num in picking_datetime:
+            data = int(num)
+            w1 = data & 0x00ff
+            w2 = data & 0xff00
+            _w2 = w2>>8
+            #print(w1)
+            #print(_w2)
+            a_data = (chr(w1))+(chr(_w2))
+            #print(a_data)
+            result += a_data
+            #print(result)
+        pk_date = ''.join(result)
+        #print(pk_date)
+        _pk_date = pk_date.replace("\x00","",-1)
+
+        #SEND PICKING DATA TO WN
+        print("Request Picking to WN")
+        send_picking(_pk_order,_sprit_pk_item,_pk_cus_name,_pk_date,sRet,lPath)
+      
+
+    #M8200 CONNECTION TEST TO WN
+    if Read_bitM[2] == 1 :
+        print("*****M8200 On Connection Test *****")
+        
+        #SEND CONNECTION TEST TO WN
+        send_connection(sRet,lPath)
+    
+    
+    if sRet != 0: #Check when error send error code
+        print("mdrReceive Failed {}\n".format(sRet))
+        return -1  
+        
+def sprit_itemcode(pen,mouse):
+    #print(type(pen),type(mouse))
+    print("Sprit Itemcode Function")
+    #BLACK
+    if pen == 1:
+        print("Pen : 1")
+        if mouse == 1:
+            print("Pen Black:",pen, "Mouse:",mouse , " Send 1A1")
+            _sprit_str_item = "1A1"
+        elif mouse == 2:
+            print("Pen Black:",pen, "Mouse:",mouse , " Send 1A2")
+            _sprit_str_item = "1A2"
+        elif mouse == 3:
+            print("Pen Black:",pen, "Mouse:",mouse , " Send 1B1")
+            _sprit_str_item = "1B1"
+        elif mouse == 4:
+            print("Pen Black:",pen, "Mouse:",mouse , " Send 1B2")
+            _sprit_str_item = "1B2"
+        elif mouse == 5:
+            print("Pen Black:",pen, "Mouse:",mouse , " Send 1C1")
+            _sprit_str_item = "1C1"
+        elif mouse == 6:
+            print("Pen Black:",pen, "Mouse:",mouse , " Send 1C2")
+            _sprit_str_item = "1C2"
+        elif mouse == 7:
+            print("Pen Black:",pen, "Mouse:",mouse , " Send 1S(Original)")
+            _sprit_str_item = "1S"
+        elif mouse == 9:
+            print("Pen Black:",pen, "Mouse:",mouse , " Send 1bypass")
+            _sprit_str_item = "19"
+    #BLUE
+    elif pen == 2:
+        print("Pen : 2")
+        if mouse == 1:
+            print("Pen Blue:",pen, "Mouse:",mouse , " Send 2A1")
+            _sprit_str_item = "2A1"
+        elif mouse == 2:
+            print("Pen Blue:",pen, "Mouse:",mouse , " Send 2A2")
+            _sprit_str_item = "2A2"
+        elif mouse == 3:
+            print("Pen Blue:",pen, "Mouse:",mouse , " Send 2B1")
+            _sprit_str_item = "2B1"
+        elif mouse == 4:
+            print("Pen Blue:",pen, "Mouse:",mouse , " Send 2B2")
+            _sprit_str_item = "2B2"
+        elif mouse == 5:
+            print("Pen Blue:",pen, "Mouse:",mouse , " Send 2C1")
+            _sprit_str_item = "2C1"
+        elif mouse == 6:
+            print("Pen Blue:",pen, "Mouse:",mouse , " Send 2C2")
+            _sprit_str_item = "2C2"
+        elif mouse == 7:
+            print("Pen Blue:",pen, "Mouse:",mouse , " Send 2S(Original)")
+            _sprit_str_item = "2S"
+        elif mouse == 9:
+            print("Pen Blue:",pen, "Mouse:",mouse , " Send 2bypass")
+            _sprit_str_item = "29"
+    #RED
+    elif pen == 3:
+        print("Pen : 3")
+        if mouse == 1:
+            print("Pen Red:",pen, "Mouse:",mouse , " Send 3A1")
+            _sprit_str_item = "3A1"
+        elif mouse == 2:
+            print("Pen Red:",pen, "Mouse:",mouse , " Send 3A2")
+            _sprit_str_item = "3A2"
+        elif mouse == 3:
+            print("Pen Red:",pen, "Mouse:",mouse , " Send 3B1")
+            _sprit_str_item = "3B1"
+        elif mouse == 4:
+            print("Pen Red:",pen, "Mouse:",mouse , " Send 3B2")
+            _sprit_str_item = "3B2"
+        elif mouse == 5:
+            print("Pen Red:",pen, "Mouse:",mouse , " Send 3C1")
+            _sprit_str_item = "3C1"
+        elif mouse == 6:
+            print("Pen Red:",pen, "Mouse:",mouse , " Send 3C2")
+            _sprit_str_item = "3C2"
+        elif mouse == 7:
+            print("Pen Red:",pen, "Mouse:",mouse , " Send 3S(Original)")
+            _sprit_str_item = "3S"
+        elif mouse == 9:
+            print("Pen Red:",pen, "Mouse:",mouse , " Send 3bypass")
+            _sprit_str_item = "39"
+    #BYPASS
+    elif pen == [9]:
+        if mouse == 1:
+            print("Pen Bypass:",pen, "Mouse:",mouse , " Send 9A1")
+            _sprit_str_item = "9A1"
+        elif mouse == 2:
+            print("Pen Bypass:",pen, "Mouse:",mouse , " Send 9A2")
+            _sprit_str_item = "9A2"
+        if mouse == 3:
+            print("Pen Bypass:",pen, "Mouse:",mouse , " Send 9B1")
+            _sprit_str_item = "9B1"
+        elif mouse == 4:
+            print("Pen Bypass:",pen, "Mouse:",mouse , " Send 9B2")
+            _sprit_str_item = "9B2"
+        elif mouse == 5:
+            print("Pen Bypass:",pen, "Mouse:",mouse , " Send 9C1")
+            _sprit_str_item = "9C1"
+        elif mouse == 6:
+            print("Pen Bypass:",pen, "Mouse:",mouse , " Send 9C2")
+            _sprit_str_item = "9C2"
+        elif mouse == 7:
+            print("Pen Bypass:",pen, "Mouse:",mouse , " Send 9S(Original)")
+            _sprit_str_item = "9S"
+        else:
+            print("Can not bypass")
+            _sprit_str_item = "99"
+    else:
+        print("No data")
+        _sprit_str_item = "ERR"
+           
+        
+    return _sprit_str_item 
+
+#*************FUNCTION FOR PLC >> DAIFUKI
+#Request BASKET
+def send_storage(item_storage,datetime,sRet,lPath):
+    #For POST Request'''
+    print("Send StoragePlan function to WN ")
+    API = 'http://192.168.1.120:8094/storageplan/' #for Daifuku
+    #print("Send StoragePlan function to LocalDB ")
+    PLCAPI = 'http://192.168.1.105:8888/storageplan' #for local DB
+    
+    data1 = {
+        #"ItemCode"
+        "itemCode": item_storage,
+        #"RequestDataTime"
+        #"req_datatime": datetime,
+        "requestDateTime": datetime,
+    }
+    
+    data2 = {
+        #"ItemCode"
+        "itemCode": item_storage,
+        #"itemCode": item_storage,
+
+        #"RequestDataTime"
+        "requestDateTime": datetime,
+    }
+    print("Data to Daifuku",data1) #{'itemCode': 'A000079', 'requestDateTime': '20210927133557'}
+    #print("Data to Local DB",data2)
+    #_storage_data = json.dumps(data)
+    #print(_storage_data) #{"itemCode": "A000079", "requestDateTime": "20210927133557"}
+    
+    
+    response = requests.post(API,json=data1)
+    res_plc = requests.post(PLCAPI,json=data2)
+    
+    #print("Response TEXT to Daifuku :",response.text)
+    print("Response JSON to Daifuku :",response.json)
+    print("Status Code to Daifuku :",type(response.status_code))
+    #print("Response TEXT to PLC :",res_plc.text)
+    #print("Response JSON to PLC",res_plc.json)
+    #print("Status Code to Local DB :",type(res_plc.status_code))
+    
+    
+    if response.status_code == 200   :
+        print("send Storage plan 200 to Daifuku complete!!",response.status_code)
+        PLC_Write_M8005(sRet,lPath) #Confirm status 200 Flag M8005 to PLC
+        
+    elif response.status_code == 201   :
+        print("send Storage plan 201 to Daifuku complete!!",response.status_code)
+        PLC_Write_M8005(sRet,lPath) #Confirm status 201 Flag M8005 to PLC
+    else:
+        print("The Storage plan data incomplete",response.status_code)
+        
+
+#Request PICKING PLAN
+def send_picking(pk_order,pk_item,pk_cus_name,pk_date,sRet,lPath):
+    print("Send PickingPlan function to WN ")
+    #For POST Requests'''
+    #API = 'http://192.168.1.108:8000/pickingplan/?format=json'
+    API = 'http://192.168.1.120:8094/pickingplan/' #for Daifuku
+    PLCAPI = 'http://192.168.1.105:8888/pickingplan' #for local DB
+    
+    
+    data3 = {
+        "orderNo": pk_order,
+        "itemCode": pk_item,
+        "customerName":pk_cus_name,
+        "requestDateTime": pk_date,
+        #"req_Datetime": pk_date,
+    }
+    data4 = {
+        "orderNo": pk_order,
+        "itemCode": pk_item,
+        "customerName":pk_cus_name,
+        "requestDateTime": pk_date,
+        #"req_Datetime": pk_date,
+    }
+    
+    print("Data to Daifuku",data3) #{'orderNo': '0000001', 'itemCode': 'A000001', 'customerName': 'Prayuy ChanOcha', 'requestDateTime': '051021103059'}
+    #print("Data to Local DB",data4)
+    #_data = json.dumps(data)
+    response = requests.post(API,json=data3)
+    res_plc = requests.post(PLCAPI,json=data4)
+    #print(response.text) #{"id":7,"orderNo":"0000001","itemCode":"A000001","customerName":"Prayuy ChanOcha","req_Datetime":null,"published":"2021-10-05T07:08:06.310632Z"}
+
+    if response.status_code == 200 :
+        print("send Picking Plan 200 to Daifuku complete!!",response.status_code)
+        PLC_Write_M8015(sRet,lPath) #Confirm status 200 Flag M8015 to PLC
+    elif response.status_code == 201:
+        print("send Picking Plan 201 to Daifuku complete!!",response.status_code)
+        PLC_Write_M8015(sRet,lPath) #Confirm status 201 Flag M8015 to PLC
+    else:
+        print("The Picking plan data incomplete",response.status_code)
+        
+    
+    #print("Response TEXT to WN :",response.text)
+    print("Response JSON to WN",response.json)
+    print("Status Code to Daifuku :",type(response.status_code))
+    #print("Response TEXT to PLC :",res_plc.text)
+    #print("Response JSON to PLC",res_plc.json)
+    #print("Status Code to Local DB :",type(res_plc.status_code))
+
+
+def send_connection(sRet,lPath):
+    print("Connection Test function to WN ")
+    testapi_s = 'http://192.168.1.120:8094/storageplan/test' #for Daifuku
+    testapi_p = 'http://192.168.1.120:8094/pickingplan/test' #for Daifuku
+
+    data_s = {
+        
+        "itemCode": "888",
+        #"req_datatime": "20210101",
+        "requestDateTime": "20210101",
+    }
+    data_p = {
+        "orderNo": "picki_Test",
+        "itemCode": "999",
+        "customerName":"customer_Test",
+        "requestDateTime": "20210101",
+        #"req_Datetime": "20210101",
+    }
+
+    #print("Storage test data :",data_s)
+    #print("Picking test data :",data_p)
+    ####Condition storage connection test
+    response_s = requests.post(testapi_s,json=data_s)
+
+    if response_s.status_code == 200 :
+        print("Connection Test Complete !!!( storage 200)",response_s.status_code)
+        PLC_Write_M8206(sRet,lPath) #Confirm status 200 Flag M8206 to PLC
+    elif response_s.status_code == 201:
+        print("Connection Test Complete !!!(storage 201)",response_s.status_code)
+        PLC_Write_M8206(sRet,lPath) #Confirm status 201 Flag M8206 to PLC
+    else:
+        print("Connection incomplete (storage)",response_s.status_code)
+        PLC_Write_M8207(sRet,lPath) #Confirm status Error Flag M8207 to PLC
+
+    ####Condition picking connection test
+    response_p = requests.post(testapi_p,json=data_p)
+
+    if response_p.status_code == 200 :
+        print("Connection Test Complete !!!( storage 200)",response_p.status_code)
+        PLC_Write_M8208(sRet,lPath) #Confirm status 200 Flag M8208 to PLC
+    elif response_p.status_code == 201:
+        print("Connection Test Complete !!!(storage 201)",response_p.status_code)
+        PLC_Write_M8208(sRet,lPath) #Confirm status 201 Flag M8208 to PLC
+    else:
+        print("Connection incomplete (storage)",response_p.status_code)
+        PLC_Write_M8209(sRet,lPath) #Confirm status Error Flag M8209 to PLC
+
+
+if __name__ == '__main__':
+    run_plc()
+    while True:
+        
+        pass
